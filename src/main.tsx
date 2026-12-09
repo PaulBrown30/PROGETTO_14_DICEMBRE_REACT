@@ -1,10 +1,36 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import DestinationListPage from './pages/DestinationListPage.tsx'
+import AddDestinationPage from './pages/AddDestinationPage.tsx'
+import ModifyDestinationPage from './pages/ModifyDestinationPage.tsx'
+import MainLayout from './layouts/MainLayout.tsx'
+
+
+const router = createBrowserRouter([ 
+  {
+    element: <MainLayout/>,
+    children:[
+      {
+        path: "/", 
+        element: <DestinationListPage/>
+      },
+      { 
+        path: "/destination/new", 
+        element: <AddDestinationPage/>
+      },
+      {
+        path: "/destination/:id", 
+        element: <ModifyDestinationPage/>
+      }
+    ]
+  }
+])
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <RouterProvider router={router}/>
   </StrictMode>,
 )

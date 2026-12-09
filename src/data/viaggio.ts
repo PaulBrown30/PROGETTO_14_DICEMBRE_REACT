@@ -1,5 +1,5 @@
 
-export type Viaggio = {
+export type Destination = {
     id: string,
     city: string,
     nights: number,

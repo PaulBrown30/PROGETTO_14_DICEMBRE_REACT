@@ -1,0 +1,122 @@
+{
+  "countries": [
+    {
+      "id": "1",
+      "name": "Italia"
+    },
+    {
+      "id": "2",
+      "name": "Spagna"
+    },
+    {
+      "id": "3",
+      "name": "Francia"
+    },
+    {
+      "id": "4",
+      "name": "Grecia"
+    },
+    {
+      "id": "5",
+      "name": "Portogallo"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "1",
+      "city": "Roma",
+      "nights": 3,
+      "budget": 350,
+      "visited": true,
+      "countryId": "1"
+    },
+    {
+      "id": "2",
+      "city": "Matera",
+      "nights": 2,
+      "budget": 180,
+      "visited": false,
+      "countryId": "1"
+    },
+    {
+      "id": "3",
+      "city": "Palermo",
+      "nights": 4,
+      "budget": 400,
+      "visited": false,
+      "countryId": "1"
+    },
+    {
+      "id": "4",
+      "city": "Barcellona",
+      "nights": 4,
+      "budget": 520,
+      "visited": true,
+      "countryId": "2"
+    },
+    {
+      "id": "5",
+      "city": "Siviglia",
+      "nights": 3,
+      "budget": 380,
+      "visited": false,
+      "countryId": "2"
+    },
+    {
+      "id": "6",
+      "city": "Valencia",
+      "nights": 3,
+      "budget": 340,
+      "visited": false,
+      "countryId": "2"
+    },
+    {
+      "id": "7",
+      "city": "Parigi",
+      "nights": 4,
+      "budget": 650,
+      "visited": true,
+      "countryId": "3"
+    },
+    {
+      "id": "8",
+      "city": "Lione",
+      "nights": 2,
+      "budget": 260,
+      "visited": false,
+      "countryId": "3"
+    },
+    {
+      "id": "9",
+      "city": "Atene",
+      "nights": 3,
+      "budget": 420,
+      "visited": false,
+      "countryId": "4"
+    },
+    {
+      "id": "10",
+      "city": "Santorini",
+      "nights": 5,
+      "budget": 900,
+      "visited": false,
+      "countryId": "4"
+    },
+    {
+      "id": "11",
+      "city": "Lisbona",
+      "nights": 4,
+      "budget": 480,
+      "visited": true,
+      "countryId": "5"
+    },
+    {
+      "id": "12",
+      "city": "Porto",
+      "nights": 3,
+      "budget": 360,
+      "visited": false,
+      "countryId": "5"
+    }
+  ]
+}

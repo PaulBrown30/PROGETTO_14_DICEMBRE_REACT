@@ -1,0 +1,1 @@
+export const url_backend = import.meta.env.VITE_URL_BACKEND
