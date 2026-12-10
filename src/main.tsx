@@ -7,6 +7,7 @@ import AddDestinationPage from './pages/AddDestinationPage.tsx'
 import ModifyDestinationPage from './pages/ModifyDestinationPage.tsx'
 import MainLayout from './layouts/MainLayout.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
+import { DestinationProvider } from './context/DestinationContext.tsx'
 
 
 const router = createBrowserRouter([ 
@@ -40,6 +41,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router}/>
+    <DestinationProvider>
+      <RouterProvider router={router}/>
+    </DestinationProvider>
   </StrictMode>,
 )

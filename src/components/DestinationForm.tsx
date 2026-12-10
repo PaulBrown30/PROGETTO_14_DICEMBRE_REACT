@@ -1,4 +1,4 @@
-import { ArrowDown, Coins, Globe2,  Map, Menu, MoonIcon, Pen, Plane, Plus } from "lucide-react"
+import { ArrowDown, ArrowLeft, Coins, Globe2,  Map, Menu, MoonIcon, Pen, Plane, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { url_backend } from "../utils/env"
 import type { Country } from "../data/Country"
@@ -153,7 +153,11 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
 
             {/*Titolo*/}
             <div className="flex justify-center items-center gap-2 border p-2 bg-gray-200">
-                <Plane/>
+                <Button
+                    Icon={ArrowLeft}
+                    className="rounded-full p-2 text-black bg-gray-300 border"
+                    onClick={() => {navigate("/")}}
+                />
                 <p className="text-center text-2xl font-bold text-gray-700">Aggiungi Destinazione</p>
                 <Globe2/>
             </div>
