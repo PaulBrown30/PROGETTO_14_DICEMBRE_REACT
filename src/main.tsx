@@ -6,6 +6,7 @@ import DestinationListPage from './pages/DestinationListPage.tsx'
 import AddDestinationPage from './pages/AddDestinationPage.tsx'
 import ModifyDestinationPage from './pages/ModifyDestinationPage.tsx'
 import MainLayout from './layouts/MainLayout.tsx'
+import NotFoundPage from './pages/NotFoundPage.tsx'
 
 
 const router = createBrowserRouter([ 
@@ -25,6 +26,14 @@ const router = createBrowserRouter([
         element: <ModifyDestinationPage/>
       }
     ]
+  },
+  {
+    path: "*",
+    element: <NotFoundPage />
+  },
+    {
+    path: "/destinationNotFound/:id",
+    element: <NotFoundPage />
   }
 ])
 

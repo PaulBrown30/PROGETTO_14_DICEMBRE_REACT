@@ -15,6 +15,7 @@ type ButtonProps = {
 
 const Button = ({text,variant,className,onClick,disabled,Icon,swapIconText}: ButtonProps) => {
   return <button 
+        type="button"
         className={cn("flex justify-center gap-2 items-center rounded-lg px-4 py-1 hover:opacity-80 hover:cursor-pointer bg-blue-400 text-white",{
             "bg-blue-400": variant === "primary",
             "bg-red-500": variant === "secondary",

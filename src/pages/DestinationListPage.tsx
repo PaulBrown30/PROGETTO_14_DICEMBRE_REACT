@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import type { Destination } from "../data/Viaggio"
 import { url_backend } from "../utils/env"
 import DestinationRow from "../components/DestinationRow"
-import { ArrowLeftCircle, ArrowLeftIcon, ArrowRightIcon, ArrowUpDown, Filter, Loader2, Plus, Search, X } from "lucide-react"
+import { ArrowDown, ArrowLeftCircle, ArrowLeftIcon, ArrowRightIcon, ArrowUpDown, ArrowUpDownIcon, Cross, Filter, FilterXIcon, Loader2, Plus, Search, X } from "lucide-react"
 import type { Country } from "../data/Country"
 import { useNavigate, useSearchParams } from "react-router"
 import Button from "../components/Button"
@@ -38,9 +38,7 @@ const DestinationListPage = () => {
   },[searchCity,searchCountry,sortOrder,page])
 
   async function handleSearch(e?: React.SubmitEvent<HTMLFormElement>){
-
     e?.preventDefault();
-
     let params = {}
     if(searchCity){
       params = {...params, "city":searchCity}
@@ -76,9 +74,14 @@ const DestinationListPage = () => {
       setDestinations(res.data)
       setTotalPages(res.pages)
     })
-    
   }
 
+    async function onDelete(destinationId: string){
+      fetch(url_backend + "destinations/" + destinationId, {method: "DELETE"})
+      .then(() => {
+        handleSearch()  
+      })
+    }
 
 
   return <div className="flex flex-col items-center w-full gap-4">
@@ -88,7 +91,6 @@ const DestinationListPage = () => {
       {/*Barra di Ricerca citta*/}
       <form 
         className="flex gap-2 border border-gray-300 px-2 py-1 rounded-3xl"
-        onSubmit={(e) =>handleSearch(e)}
       >
         <div 
           className={cn("bg-blue-400 p-2 rounded-full text-white",{
@@ -123,6 +125,7 @@ const DestinationListPage = () => {
             <Button
               key={filter}
               text={filter}
+              Icon={sortOrder == filter? FilterXIcon: undefined}
               onClick={() => {
                 setVisibleSortMenu(false)
                 if(sortOrder == filter){
@@ -132,7 +135,7 @@ const DestinationListPage = () => {
                 }
               }}
               className={cn("border hover:opacity-100 hover:brightness-120 bg-blue-500",{
-                  "bg-red-500" : sortOrder == filter
+                  "bg-emerald-400 shadow-[inset_0_2px_8px_rgba(0,0,0,0.4)] hover:brightness-110" : sortOrder == filter
               })}
             />
           )}
@@ -156,6 +159,7 @@ const DestinationListPage = () => {
             <Button
               key={country.id}
               text={country.name}
+              Icon={searchCountry == country.id? FilterXIcon : undefined}
               onClick={() => {
                 setVisibleCountryMenu(false)
                 if(searchCountry == country.id){
@@ -165,7 +169,7 @@ const DestinationListPage = () => {
                 }
               }}
               className={cn("border hover:opacity-100 hover:brightness-120 bg-blue-500",{
-                "bg-red-500" : searchCountry == country.id,
+                "bg-emerald-400 shadow-[inset_0_2px_8px_rgba(0,0,0,0.4)] hover:brightness-110" : searchCountry == country.id,
               })}
             />
           )}
@@ -181,7 +185,7 @@ const DestinationListPage = () => {
 
     </div>
 
-    {/*Cambia pagina per i risultati*/}
+    {/*Cambia pagina risultati (10 per pagina)*/}
     <div className="flex justify-center gap-2">
       <Button
         disabled= {page-1 == 0}
@@ -222,7 +226,13 @@ const DestinationListPage = () => {
     {/*Lista Destinazioni*/}
     <div>
       {isLoading? <Loader2 className="animate-spin size-10"/> : <div className="flex flex-col gap-2 p-2 ">
-        {destinations.map(destination => <DestinationRow key={destination.id} data={destination} country={countries.find(country => (destination.countryId == country.id))!.name}/>)}
+        {destinations.map(destination => 
+          <DestinationRow 
+            key={destination.id} 
+            data={destination} 
+            country={countries.find(country => (destination.countryId == country.id))!.name}
+            onDelete={() => onDelete(destination.id)}
+          />)}
       </div>}
     </div>
 

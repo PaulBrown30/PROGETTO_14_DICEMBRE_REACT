@@ -5,7 +5,7 @@ type FormErrorProps = {
 
 const FormErrorList = ({errorsList}: FormErrorProps) => {
   return <>
-    <div className="w-full flex ">
+    <div className="w-full flex flex-col ">
         {errorsList.map(error => 
         <p
           className="text-red-600 text-[14px] px-2"

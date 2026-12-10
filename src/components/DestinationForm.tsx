@@ -1,10 +1,12 @@
-import { ArrowDown, Coins,  Globe,  Globe2,  Map, Menu, MoonIcon, Plane, Plus } from "lucide-react"
+import { ArrowDown, Coins, Globe2,  Map, Menu, MoonIcon, Pen, Plane, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { url_backend } from "../utils/env"
 import type { Country } from "../data/Country"
 import Button from "./Button"
 import { cn } from "../utils/cn"
 import FormErrorList from "./FormErrorLIst"
+import { useNavigate } from "react-router"
+import { type Destination } from "../data/Viaggio"
 
 
 
@@ -25,34 +27,39 @@ type NewDestination = {
     }
 }
 
-const defaultState = {
-    values : {
-        city: "",
-        nights: 0,
-        budget: 0,
-        visited: false,
-        countryId: "",
-    },
-    errors : {
-        city: [] as string[],
-        nights: [] as string[],
-        budget: [] as string[],
-        visited: [] as string[],
-        countryId: [] as string[],
-    }
+
+
+type DestinationFormProps = {
+    destinationData?: Destination
 }
 
 
-
-
-
-const DestinationForm = () => {
+const DestinationForm = ({destinationData}: DestinationFormProps) => {
+    
+    const defaultState = {
+        values : {
+            city: destinationData? destinationData.city : "",
+            nights: destinationData? destinationData.nights : 0,
+            budget: destinationData? destinationData.budget : 0,
+            visited: destinationData? destinationData.visited : false,
+            countryId: destinationData? destinationData.countryId : "",
+        },
+        errors : {
+            city: [] as string[],
+            nights: [] as string[],
+            budget: [] as string[],
+            visited: [] as string[],
+            countryId: [] as string[],
+        }
+    }
 
     const [countries,setCountries] = useState<Country[]>([])
     const [isLoading,setIsLoading] = useState<boolean>(true)
 
     const [visibleCountryMenu,setVisibleCountryMenu] = useState<boolean>(false);
     const [newDestination,setNewDestination] = useState<NewDestination>(defaultState);
+
+    const navigate = useNavigate()
 
     useEffect(() => {
         fetch(url_backend + "countries",{method: "GET"})
@@ -65,8 +72,7 @@ const DestinationForm = () => {
     },[])
 
 
-    async function addOrModifyDestination(e: React.SubmitEvent<HTMLFormElement>) {
-        e.preventDefault()
+    async function addOrModifyDestination() {
 
         {/*Errori*/}
         let hasErrors = false;
@@ -79,9 +85,22 @@ const DestinationForm = () => {
             countryId: [] as string[],        
         }
 
+        setNewDestination(prev => ({...prev,errors:newErrors}))
+
+        {/*Errori CountryId*/}
+        if(!newDestination.values.countryId){
+            newErrors = {...newErrors,countryId:["Devi inserire un  Paese!"]}
+            hasErrors = true
+        }
+
         {/*Errori Citta*/}
-        if(newDestination.values.city.trim().length <= 2){
-            newErrors = {...newErrors,city:["La citta deve essere di almeno due caratteri!"]}
+        if(!newDestination.values.city){
+            newErrors = {...newErrors,city:["Devi inserire una citta!"]}
+            hasErrors = true
+        }
+
+        if(newDestination.values.city.trim().length < 2){
+            newErrors = {...newErrors,city:[...newErrors.city,"La citta deve essere di almeno due caratteri!"]}
             hasErrors = true
         }
 
@@ -103,15 +122,33 @@ const DestinationForm = () => {
             hasErrors = true
         }
 
+        
         if(hasErrors){
             setNewDestination(prev => ({...prev,errors:newErrors}))
+            return
+        } else {
+            if(destinationData){
+                await fetch(url_backend + "destinations/" +destinationData.id,{
+                    method: "PUT",
+                    body: JSON.stringify(newDestination.values),
+                    headers: {"Content-Type" : "application/json"}
+                })
+            } else {
+                await fetch(url_backend + "destinations",{
+                    method: "POST",
+                    body: JSON.stringify(newDestination.values),
+                    headers: {"Content-Type" : "application/json"}
+                })
+            }
         }
+
+        setNewDestination(defaultState)
+        navigate("/")
 
     }
     return <>
         <form 
-            onSubmit={(e) => {addOrModifyDestination(e)}}
-            className="flex flex-col p-4 gap-4 justify-center"
+            className="flex flex-col p-4 gap-2 justify-center"
         >
 
             {/*Titolo*/}
@@ -182,7 +219,7 @@ const DestinationForm = () => {
                 <MoonIcon/>
                 <p className="border-r border-gray-300 pr-2 w-15 ">Notti</p>
                 <input 
-                    type="text" 
+                    type="number" 
                     placeholder="Notti..."
                     className="focus:outline-none w-60"
                     value={newDestination.values.nights}
@@ -217,10 +254,23 @@ const DestinationForm = () => {
                 />
             : ""}
 
+            {/*Input Visitato: solo con valori gia inseriti*/} 
+            {!destinationData? "" :<div className="flex gap-2 p-2 border border-gray-300 hover:brightness-80">
+                <Plane/>
+                <p className="border-r border-gray-300 pr-2 w-15">Visitato</p>
+                <input 
+                    type="checkbox" 
+                    className="focus:outline-none w-60"
+                    checked={newDestination.values.visited}
+                    onChange={(e) => {setNewDestination(prev => ({...prev,values: {...prev.values,visited: e.target.checked}}))}}
+                />
+            </div>}
+
             <Button
-                text="Conferma"
-                Icon={Plus}
+                text= {destinationData? "Modifica":"Conferma"}
+                Icon={destinationData? Pen : Plus}
                 className="font-bold"
+                onClick={() => {addOrModifyDestination()}}
             />
 
         </form>

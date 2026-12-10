@@ -23,12 +23,12 @@
   ],
   "destinations": [
     {
-      "id": "1",
       "city": "Roma",
       "nights": 3,
       "budget": 350,
       "visited": true,
-      "countryId": "1"
+      "countryId": "1",
+      "id": "1"
     },
     {
       "id": "2",
@@ -39,12 +39,12 @@
       "countryId": "1"
     },
     {
-      "id": "3",
       "city": "Palermo",
       "nights": 4,
-      "budget": 400,
+      "budget": 415,
       "visited": false,
-      "countryId": "1"
+      "countryId": "1",
+      "id": "3"
     },
     {
       "id": "4",
@@ -117,6 +117,15 @@
       "budget": 360,
       "visited": false,
       "countryId": "5"
+    },
+    {
+      "city": "Bergamo",
+      "nights": 10,
+      "budget": 123113213,
+      "visited": false,
+      "countryId": "1",
+      "id": "kdWKJ5EJkAQ"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
