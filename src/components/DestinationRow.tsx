@@ -4,39 +4,52 @@ import {CheckCheckIcon, Dot, PencilIcon, Trash2} from 'lucide-react';
 import formatBudget from "../utils/formatBudget"
 import Button from "./Button";
 import { useNavigate } from "react-router";
+import type { Theme } from "../context/ThemeContext";
+import { useState } from "react";
 
 
 type DestinationProps = {
     data: Destination;
     country: string
     onDelete: () => Promise<void>
+    theme?: Theme,
 }
 
-const DestinationRow = ({data,country,onDelete} : DestinationProps) => {
+const DestinationRow = ({data,country,onDelete,theme} : DestinationProps) => {
 
     const navigate = useNavigate()
+    const [isDeleting, setIsDeleting] = useState(false);
+    
+    async function HandelDelete(){
+        setIsDeleting(true)
+        onDelete()
+    }
 
     return <>
-        <div className="flex border rounded-lg shadow-xl p-2 gap-6">
+        <div className={cn("flex border rounded-lg shadow-xl p-2 gap-6",{
+            "border-gray-200":theme == "dark",
+        })}>
 
             <div className={cn("flex items-center w-35 gap-1 justify-center bg-gray-400 rounded-lg text-white p-1",{
-                "bg-green-400" : data.visited
+                "bg-green-400" : data.visited,
+                "bg-gray-400 text-black":theme == "dark",
+                "bg-green-500 text-white":theme == "dark" && data.visited
             })}>
                 {data.visited? <CheckCheckIcon/> : <Dot/>}
                 {data.visited? "Gia Visitato" : "Non Visitato"}
             </div>
 
             {/*Citta */}
-            <DestinationRowInfo title="Citta" info={data.city}/>
+            <DestinationRowInfo title="Citta" info={data.city} theme={theme}/>
 
             {/*Paese */}
-            <DestinationRowInfo title="Paese" info={country}/>
+            <DestinationRowInfo title="Paese" info={country} theme={theme}/>
 
             {/*Notti */}
-            <DestinationRowInfo title="Notti" info={"" + data.nights}/>
+            <DestinationRowInfo title="Notti" info={"" + data.nights} theme={theme}/>
 
             {/*Budget */}
-            <DestinationRowInfo title="Budget" info={formatBudget(data.budget)}/>
+            <DestinationRowInfo title="Budget" info={formatBudget(data.budget)} theme={theme}/>
 
             {/*Buttons */}
 
@@ -44,15 +57,18 @@ const DestinationRow = ({data,country,onDelete} : DestinationProps) => {
                 <Button
                     text="Modifica"
                     variant="primary"
-                    disabled = {false}
+                    theme={theme}
+                    disabled = {isDeleting}
                     onClick={() => {navigate("/destination/" + data.id)}}
+                    isLoading ={isDeleting}
                     Icon={PencilIcon}
                 />
                 <Button
                     text="Elimina"
                     variant="secondary"
-                    disabled = {false}
-                    onClick={onDelete}
+                    disabled = {isDeleting}
+                    onClick={HandelDelete}
+                    isLoading= {isDeleting}
                     Icon={Trash2}
                 />
                 
@@ -66,11 +82,17 @@ export default DestinationRow
 
 
 
-const DestinationRowInfo = ({title,info} : {title:string,info:string}) => {
+const DestinationRowInfo = ({title,info,theme} : {title:string,info:string,theme?:Theme}) => {
   return (
-    <div className="border-l-3 px-2 border-gray-500 w-20">
-        <p className="font-bold text-lg text-gray-800">{title}</p>
-        <p className="text-gray-700 opacity-90">{info}</p>
+    <div className={cn("border-l-3 px-2 border-gray-500 w-20",{
+        "border-gray-200":theme == "dark"
+    })}>
+        <p className={cn("font-bold text-lg text-gray-800",{
+            "text-gray-100":theme == "dark"    
+        })}>{title}</p>
+        <p className={cn("text-gray-700 opacity-90",{
+            "text-gray-200":theme == "dark"    
+        })}>{info}</p>
     </div>
   )
 }

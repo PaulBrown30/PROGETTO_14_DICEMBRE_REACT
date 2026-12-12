@@ -4,8 +4,8 @@ import { type Destination } from "../data/Viaggio";
 
 
 type DestinationContextType = {
-    destinations: Destination[],
-    setDestinations: Dispatch<SetStateAction<Destination[]>>
+    allDestinations: Destination[],
+    setAllDestinations: Dispatch<SetStateAction<Destination[]>>
 }
 
 
@@ -16,10 +16,10 @@ type DestinationProviderProps = {
 }
 
 export const DestinationProvider = ({children}:DestinationProviderProps) => {
-    const [destinations,setDestinations] = useState<Destination[]>([])
+    const [allDestinations,setAllDestinations] = useState<Destination[]>([])
 
     return(
-        <DestinationContext value={{destinations,setDestinations}}> 
+        <DestinationContext value={{allDestinations,setAllDestinations}}> 
             {children}
         </DestinationContext>   
     )
@@ -29,7 +29,7 @@ export function useDestination(){
     const context = use(DestinationContext);
 
     if(!context){
-        throw new Error("use song deve essere usato da un componente all interno di <SongProvider/>")
+        throw new Error("use song deve essere usato da un componente all interno di <DestinationProvider/>")
     }
     return context;
 }

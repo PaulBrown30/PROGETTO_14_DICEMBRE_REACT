@@ -23,20 +23,12 @@
   ],
   "destinations": [
     {
-      "city": "Roma",
-      "nights": 3,
-      "budget": 350,
+      "city": "Matera",
+      "nights": 7,
+      "budget": 180,
       "visited": true,
       "countryId": "1",
-      "id": "1"
-    },
-    {
-      "id": "2",
-      "city": "Matera",
-      "nights": 2,
-      "budget": 180,
-      "visited": false,
-      "countryId": "1"
+      "id": "2"
     },
     {
       "city": "Palermo",
@@ -52,22 +44,6 @@
       "nights": 4,
       "budget": 520,
       "visited": true,
-      "countryId": "2"
-    },
-    {
-      "id": "5",
-      "city": "Siviglia",
-      "nights": 3,
-      "budget": 380,
-      "visited": false,
-      "countryId": "2"
-    },
-    {
-      "id": "6",
-      "city": "Valencia",
-      "nights": 3,
-      "budget": 340,
-      "visited": false,
       "countryId": "2"
     },
     {
@@ -95,14 +71,6 @@
       "countryId": "4"
     },
     {
-      "id": "10",
-      "city": "Santorini",
-      "nights": 5,
-      "budget": 900,
-      "visited": false,
-      "countryId": "4"
-    },
-    {
       "id": "11",
       "city": "Lisbona",
       "nights": 4,
@@ -121,10 +89,74 @@
     {
       "city": "Bergamo",
       "nights": 10,
-      "budget": 123113213,
+      "budget": 12,
       "visited": false,
       "countryId": "1",
       "id": "kdWKJ5EJkAQ"
+    },
+    {
+      "city": "Pescara",
+      "nights": 5,
+      "budget": 100,
+      "visited": false,
+      "countryId": "1",
+      "id": "uTbn4CwhBaY"
+    },
+    {
+      "city": "Palermo",
+      "nights": 4,
+      "budget": 100,
+      "visited": false,
+      "countryId": "1",
+      "id": "eLSsOGBswkI"
+    },
+    {
+      "city": "Napoli",
+      "nights": 121,
+      "budget": 1231,
+      "visited": true,
+      "countryId": "1",
+      "id": "_mm05sztnxQ"
+    },
+    {
+      "city": "Salonicco",
+      "nights": 6,
+      "budget": 800,
+      "visited": false,
+      "countryId": "4",
+      "id": "hZGyGuw-WKU"
+    },
+    {
+      "city": "Patrasso ",
+      "nights": 4,
+      "budget": 350,
+      "visited": false,
+      "countryId": "4",
+      "id": "JV0CRUBKC_c"
+    },
+    {
+      "city": "Aix-en-Provence",
+      "nights": 6,
+      "budget": 670,
+      "visited": false,
+      "countryId": "3",
+      "id": "ZHFqfLX8B64"
+    },
+    {
+      "city": "Marsiglia",
+      "nights": 2,
+      "budget": 10020,
+      "visited": true,
+      "countryId": "3",
+      "id": "mQQ0dQeDB3w"
+    },
+    {
+      "city": "Maderia",
+      "nights": 7,
+      "budget": 1500,
+      "visited": false,
+      "countryId": "5",
+      "id": "RX-trYqSB9A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -3,8 +3,6 @@ import DestinationForm from "../components/DestinationForm"
 import { url_backend } from "../utils/env"
 import { useEffect, useState } from "react";
 import type { Destination } from "../data/Viaggio";
-import NotFoundPage from "./NotFoundPage";
-
 
 const ModifyDestinationPage = () => {
   

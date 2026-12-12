@@ -1,32 +1,88 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { url_backend } from "../utils/env"
 import { useDestination } from "../context/DestinationContext"
+import { useTheme } from "../context/ThemeContext"
+import Button from "./Button"
+import { cn } from "../utils/cn"
+import { Loader2,  Moon, Sun } from "lucide-react"
+import formatBudget from "../utils/formatBudget"
 
 
 
 const TopBar = () => {
 
-  const {destinations,setDestinations} = useDestination()
+  const {allDestinations,setAllDestinations} = useDestination()
+  const {theme,setTheme} = useTheme()
+  const [isLoading,setIsLoading] = useState<boolean>(true)
 
   useEffect(() => {
     fetch(url_backend + "destinations")
     .then(res =>  res.json())
     .then(data => {
-      setDestinations(data)
+      setAllDestinations(data)
     })
+    .then(() => setIsLoading(false))
   },[])
 
   function totalBudget():number{
     let sum = 0;
-    sum = destinations.reduce((acc,destination ) => acc + destination.budget,0)
+    sum = allDestinations.reduce((acc,destination ) => acc + destination.budget,0)
+    return sum
+  }
+
+  function totalNights():number{
+    let sum = 0;
+    sum = allDestinations.reduce((acc,destination ) => acc + destination.nights,0)
     return sum
   }
 
   return (
-    <div className="flex h-30 sticky top-0 z-10 bg-cyan-700 w-full justify-center items-center">
-        <p className="">
-          {totalBudget()}
-        </p>
+    <div className={cn("flex h-30 sticky top-0 z-10 bg-emerald-200 w-full justify-center items-center",{
+      "bg-gray-800": theme == "dark"
+    })}>
+        
+        <div className={cn("flex justify-around w-150 h-20 p-4 bg-gray-100 border border-gray-300 items-center",{
+          "bg-gray-900 text-white": theme == "dark",
+        })}>
+
+          <div className="flex gap-8">
+            <div className="">
+              <p className="text-2xl font-bold">Budget Totale:</p>
+              {isLoading? <Loader2 className="animate-spin"/>: <p>{formatBudget(totalBudget())}</p>}
+            </div>
+    
+            <div className="">
+              <p className="text-2xl font-bold">Notti Totali:</p>
+              {isLoading? <Loader2 className="animate-spin"/> : <p>{totalNights()}</p>}
+            </div>
+          </div>
+
+          <div className={"flex bg-gray-100"}>
+            <Button 
+              className={cn("p-2 border border-gray-300 rounded-none bg-white text-black",{
+                "bg-emerald-400 text-white hover:opacity-100 hover:cursor-default" : theme == "light"
+              })}
+              Icon={Sun}
+              onClick={() => {
+                setTheme("light")
+                localStorage.setItem("theme","light")
+              }}
+            />
+            <Button 
+              className={cn("p-2 border border-gray-300 rounded-none bg-white text-black",{
+                "bg-gray-800 text-white hover:opacity-100 hover:cursor-default" : theme == "dark"
+              })}
+              Icon={Moon}
+              onClick={() => {
+                setTheme("dark")
+                localStorage.setItem("theme","dark")
+              }}
+            />
+            
+          </div>
+
+        </div>
+
 
     </div>
   )
