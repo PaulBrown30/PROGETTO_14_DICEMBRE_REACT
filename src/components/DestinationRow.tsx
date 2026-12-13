@@ -1,11 +1,12 @@
 import type { Destination } from "../data/Viaggio"
 import { cn } from "../utils/cn";
-import {CheckCheckIcon, Dot, PencilIcon, Trash2} from 'lucide-react';
+import {Check, CheckCheckIcon, Dot, PencilIcon, Plus, Trash2} from 'lucide-react';
 import formatBudget from "../utils/formatBudget"
 import Button from "./Button";
 import { useNavigate } from "react-router";
 import type { Theme } from "../context/ThemeContext";
 import { useState } from "react";
+import { useDestination } from "../context/DestinationContext";
 
 
 type DestinationProps = {
@@ -19,6 +20,8 @@ const DestinationRow = ({data,country,onDelete,theme} : DestinationProps) => {
 
     const navigate = useNavigate()
     const [isDeleting, setIsDeleting] = useState(false);
+
+    const {tripDestinations,setTripDestination} = useDestination()
     
     async function HandelDelete(){
         setIsDeleting(true)
@@ -52,6 +55,24 @@ const DestinationRow = ({data,country,onDelete,theme} : DestinationProps) => {
             <DestinationRowInfo title="Budget" info={formatBudget(data.budget)} theme={theme}/>
 
             {/*Buttons */}
+            {data.visited? 
+            <div className="w-30">
+
+            </div>
+            :
+            <Button
+                Icon={tripDestinations.find(dest => dest.id == data.id)? Check : Plus}
+                text={"Viaggio"}
+                className={cn("my-2 w-30",{
+                    "bg-green-400" : !!tripDestinations.find(dest => dest.id == data.id)
+                })}
+                theme={theme}
+                disabled={data.visited || !!tripDestinations.find(dest => dest.id == data.id)}
+                onClick={() => {
+                    setTripDestination(prev => [...prev,data])
+                    localStorage.setItem("tripDestinations",JSON.stringify([...tripDestinations,data]))
+                }}
+            />}
 
             <div className="flex flex-col gap-1">
                 <Button

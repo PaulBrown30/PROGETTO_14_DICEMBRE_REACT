@@ -1,11 +1,16 @@
 import { createContext, use, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { type Destination } from "../data/Viaggio";
+import type { Country } from "../data/Country";
 
 
 
 type DestinationContextType = {
     allDestinations: Destination[],
     setAllDestinations: Dispatch<SetStateAction<Destination[]>>
+    tripDestinations: Destination[],
+    setTripDestination: Dispatch<SetStateAction<Destination[]>>
+    countries: Country[],
+    setCountries: Dispatch<SetStateAction<Country[]>>
 }
 
 
@@ -17,9 +22,13 @@ type DestinationProviderProps = {
 
 export const DestinationProvider = ({children}:DestinationProviderProps) => {
     const [allDestinations,setAllDestinations] = useState<Destination[]>([])
+    const [countries,setCountries] = useState<Country[]>([])
+    const localTripDestinations = localStorage.getItem("tripDestinations")
+    const [tripDestinations,setTripDestination] = useState<Destination[]>(localTripDestinations? JSON.parse(localTripDestinations) : [] as Destination[])
+
 
     return(
-        <DestinationContext value={{allDestinations,setAllDestinations}}> 
+        <DestinationContext value={{allDestinations,setAllDestinations,tripDestinations,setTripDestination,countries,setCountries}}> 
             {children}
         </DestinationContext>   
     )

@@ -15,7 +15,7 @@ type SortOption = "Citta" | "Budget" | "";
 const DestinationListPage = () => {
 
   const {theme,setTheme} = useTheme()
-  const {allDestinations,setAllDestinations} = useDestination()
+  const {allDestinations,setAllDestinations,tripDestinations,setTripDestination} = useDestination()
 
   const [destinations,setDestinations] = useState<Destination[]>([])
   const [countries,setCountries] = useState<Country[]>([])
@@ -108,6 +108,8 @@ const DestinationListPage = () => {
       .then(() => {
         handleSearch()
         setAllDestinations(prev => [...prev.filter(destination => destination.id != destinationId)])
+        setTripDestination(prev => [...prev.filter(destination => destination.id != destinationId)])
+        localStorage.setItem("tripDestinations",JSON.stringify([...tripDestinations.filter(dest => dest.id != destinationId)]))
       })
       .then(() => {
         setIsLoading(false)
