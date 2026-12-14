@@ -23,38 +23,6 @@
   ],
   "destinations": [
     {
-      "city": "Palermo",
-      "nights": 5,
-      "budget": 415,
-      "visited": false,
-      "countryId": "1",
-      "id": "3"
-    },
-    {
-      "id": "4",
-      "city": "Barcellona",
-      "nights": 4,
-      "budget": 520,
-      "visited": true,
-      "countryId": "2"
-    },
-    {
-      "id": "7",
-      "city": "Parigi",
-      "nights": 4,
-      "budget": 650,
-      "visited": true,
-      "countryId": "3"
-    },
-    {
-      "id": "8",
-      "city": "Lione",
-      "nights": 2,
-      "budget": 260,
-      "visited": false,
-      "countryId": "3"
-    },
-    {
       "id": "11",
       "city": "Lisbona",
       "nights": 4,

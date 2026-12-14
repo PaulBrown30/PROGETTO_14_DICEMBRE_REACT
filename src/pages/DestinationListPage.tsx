@@ -102,6 +102,7 @@ const DestinationListPage = () => {
     })
     .then(() => {
       setIsLoading(false)
+      setPage(1)
     })
   }
 
@@ -115,6 +116,7 @@ const DestinationListPage = () => {
         localStorage.setItem("tripDestinations",JSON.stringify([...tripDestinations.filter(dest => dest.id != destinationId)]))
       })
       .then(() => {
+        
         setIsLoading(false)
         setIsDeleting(false)
       })
