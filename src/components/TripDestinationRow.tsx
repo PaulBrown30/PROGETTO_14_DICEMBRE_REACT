@@ -1,4 +1,4 @@
-import type { Destination } from "../data/Viaggio"
+import type { Destination } from "../data/Destination"
 import { cn } from "../utils/cn";
 import formatBudget from "../utils/formatBudget"
 import Button from "./Button";
@@ -55,19 +55,4 @@ export default TripDestinationRow
 
 
 
-
-const TripDestinationRowInfo = ({title,info,theme} : {title:string,info:string,theme?:Theme}) => {
-  return (
-    <div className={cn("border-l-3 px-2 border-gray-500 w-20",{
-        "border-gray-200":theme == "dark"
-    })}>
-        <p className={cn("font-bold text-lg text-gray-800",{
-            "text-gray-100":theme == "dark"    
-        })}>{title}</p>
-        <p className={cn("text-gray-700 opacity-90",{
-            "text-gray-200":theme == "dark"    
-        })}>{info}</p>
-    </div>
-  )
-}
 

@@ -1,12 +1,11 @@
 import { ArrowDown, ArrowLeft, Coins, Globe2,  Loader2,  Map, Menu, MoonIcon, Pen, Plane, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { url_backend } from "../utils/env"
-import type { Country } from "../data/Country"
 import Button from "./Button"
 import { cn } from "../utils/cn"
 import FormErrorList from "./FormErrorLIst"
 import { useNavigate } from "react-router"
-import { type Destination } from "../data/Viaggio"
+import { type Destination } from "../data/Destination"
 import { useDestination } from "../context/DestinationContext"
 import { useTheme } from "../context/ThemeContext"
 import FormInputAndErrors from "./FormInputAndErrors"
@@ -58,8 +57,8 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
         }
     }
 
-    const {theme,setTheme} = useTheme()
-    const [countries,setCountries] = useState<Country[]>([])
+    const {theme} = useTheme()
+    const {countries,setCountries} = useDestination()
     const [isLoading,setIsLoading] = useState<boolean>(true)
     const [isSumbitting, setIsSubmitting] = useState<boolean>(false)
 

@@ -1,5 +1,5 @@
 import { createContext, use, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
-import { type Destination } from "../data/Viaggio";
+import { type Destination } from "../data/Destination";
 import type { Country } from "../data/Country";
 
 

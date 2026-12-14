@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# Viaggi
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App in React e TypeScript con json-server, per chi organizza i suoi viaggi: si sfogliano le mete, se ne aggiungono di nuove e si compone il prossimo viaggio.
 
-Currently, two official plugins are available:
+## Tema
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Viaggi.** La scelta che resta passando da una pagina all'altra è il prossimo viaggio, gestito con il Context. L'intestazione mostra su tutte le pagine le notti e il budget totali.
 
-## React Compiler
+## Come si avvia
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Serve [Node.js](https://nodejs.org/).
 
-## Expanding the Oxlint configuration
+1. Clonare il repository e installare le dipendenze:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+   ```bash
+   git clone [https://github.com/PaulBrown30/PROGETTO_14_DICEMBRE_REACT.git]
+   npm install
+   ```
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+2. Nel terminale, avviare json-server e l'app (i dati sono in `db.json`, con le collezioni `destinations` e `countries`):
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+   ```bash
+   npm run dev
+   ```
+
+3. Aprire l'indirizzo mostrato nel terminale (`http://localhost:5173`).
+
+## Punti dei livelli completati
+
+### Base
+
+- [x] Creazione, lettura, modifica ed eliminazione delle mete, sul server
+- [x] Pagine per lista, aggiunta, dettaglio con modifica, indirizzo inesistente e meta inesistente, con intestazione comune
+- [x] Un solo form per aggiungere e modificare, con un messaggio sotto ogni campo sbagliato
+- [x] Stato di caricamento e invio visibile, senza doppi clic sui bottoni
+- [x] Prossimo viaggio: aggiunta e rimozione delle mete, senza doppioni, con totali nell'intestazione
+- [x] Nessun `any` e `npm run build` senza errori
+
+### Medio
+
+- [x] Ricerca per città salvata nell'indirizzo
+- [x] Caricamento, errore e lista in un solo stato, con «Riprova» se il server è spento
+- [x] Messaggio se salvataggio o eliminazione falliscono, con la lista invariata
+- [x] Paese scelto da una tendina e mostrato nella lista e nel dettaglio
+- [x] Totali aggiornati quando una meta del viaggio viene modificata o eliminata
+
+### Pro
+
+- [x] Ordinamento per città e budget, con pagine da 10 mete chieste al server
+- [x] Filtro per paese salvato nell'indirizzo
+- [x] Il viaggio resta anche ricaricando la pagina
+- [x] Eliminazione immediata, con ripristino della meta se il server dà errore
+- [x] Tema chiaro e scuro
+
+

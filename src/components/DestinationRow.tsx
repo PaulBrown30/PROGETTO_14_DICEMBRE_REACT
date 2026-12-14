@@ -1,4 +1,4 @@
-import type { Destination } from "../data/Viaggio"
+import type { Destination } from "../data/Destination"
 import { cn } from "../utils/cn";
 import {Check, CheckCheckIcon, Dot, PencilIcon, Plus, Trash2} from 'lucide-react';
 import formatBudget from "../utils/formatBudget"

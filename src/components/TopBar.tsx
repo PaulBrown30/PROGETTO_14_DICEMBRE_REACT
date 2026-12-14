@@ -4,16 +4,15 @@ import { useDestination } from "../context/DestinationContext"
 import { useTheme } from "../context/ThemeContext"
 import Button from "./Button"
 import { cn } from "../utils/cn"
-import { ArrowBigDownDash, ArrowBigUpDash, Divide, Loader2,  Moon, Sun } from "lucide-react"
+import { ArrowBigDownDash, ArrowBigUpDash, Loader2,  Moon, Sun } from "lucide-react"
 import formatBudget from "../utils/formatBudget"
 import TripDestinationRow from "./TripDestinationRow"
-import { data } from "react-router"
 
 
 
 const TopBar = () => {
 
-  const {allDestinations,setAllDestinations,tripDestinations,setTripDestination,countries,setCountries} = useDestination()
+  const {setAllDestinations,tripDestinations,countries,setCountries} = useDestination()
   const {theme,setTheme} = useTheme()
   const [isLoading,setIsLoading] = useState<boolean>(true)
   const [showDetails,setShowDetails] = useState(false)

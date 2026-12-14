@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from "react"
-import type { Destination } from "../data/Viaggio"
+import type { Destination } from "../data/Destination"
 import { url_backend } from "../utils/env"
 import DestinationRow from "../components/DestinationRow"
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpDown, Filter, FilterXIcon, Frown, HeartCrack, Loader2, Plus, Search, X } from "lucide-react"
-import type { Country } from "../data/Country"
 import { useNavigate, useSearchParams } from "react-router"
 import Button from "../components/Button"
 import { cn } from "../utils/cn"
 import { useDestination } from "../context/DestinationContext"
 import { useTheme } from "../context/ThemeContext"
 
-type SortOption = "Citta" | "Budget" | "";
+
+
+type SortOption = "Citta A-Z" | "Citta Z-A" | "Budget Min" | "Budget Max" | "Visitato" | "Non Visitato" | "";
 
 const DestinationListPage = () => {
 
-  const {theme,setTheme} = useTheme()
-  const {allDestinations,setAllDestinations,tripDestinations,setTripDestination} = useDestination()
+  const {theme} = useTheme()
+  const {setAllDestinations,tripDestinations,setTripDestination,countries} = useDestination()
 
   const [destinations,setDestinations] = useState<Destination[]>([])
-  const [countries,setCountries] = useState<Country[]>([])
   const [isLoading,setIsLoading] = useState<boolean>(true)
+  const [isDeleting,setIsDeleting] = useState<boolean>(false)
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchCity,setSearchCity] = useState<string>(searchParams.get("city") || "");
@@ -34,16 +35,7 @@ const DestinationListPage = () => {
 
   const debounce = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  useEffect(() => {
-    fetch(url_backend + "countries",{method: "GET"})
-    .then(res => {return res.json()})
-    .then(data => {
-      console.log(data)
-      setCountries(data)
-    }).then(()=> {
-      }
-    )
-  },[])
+
 
 
   useEffect(() => {
@@ -80,11 +72,21 @@ const DestinationListPage = () => {
       countryId: { contains: searchCountry} 
     }; 
 
+
+
     let sortField = ""
-    if(sortOrder === "Citta"){
+    if(sortOrder === "Citta A-Z"){
       sortField = "city"
-    } else if(sortOrder === "Budget"){
+    } else if(sortOrder === "Citta Z-A"){
+      sortField = "-city"
+    } else if(sortOrder === "Budget Min"){
       sortField = "budget"
+    } else if(sortOrder === "Budget Max"){
+      sortField = "-budget"
+    } else if(sortOrder === "Visitato"){
+      sortField = "visited"
+    } else if(sortOrder === "Non Visitato"){
+      sortField = "-visited"
     }
 
     fetch(url_backend + "destinations?_where=" + 
@@ -104,6 +106,7 @@ const DestinationListPage = () => {
   }
 
     async function onDelete(destinationId: string){
+      setIsDeleting(true)
       fetch(url_backend + "destinations/" + destinationId, {method: "DELETE"})
       .then(() => {
         handleSearch()
@@ -113,6 +116,7 @@ const DestinationListPage = () => {
       })
       .then(() => {
         setIsLoading(false)
+        setIsDeleting(false)
       })
     }
 
@@ -159,7 +163,7 @@ const DestinationListPage = () => {
           onClick={() => {setVisibleSortMenu(prev=> !prev)}}
         />
         {!visibleSortMenu? "" : <div className="flex absolute flex-col top-full w-full z-5">
-          {["Citta","Budget"].map(filter => 
+          {["Citta A-Z", "Citta Z-A","Budget Min","Budget Max","Visitato","Non Visitato"].map(filter => 
             <Button
               key={filter}
               text={filter}
@@ -231,7 +235,7 @@ const DestinationListPage = () => {
     {/*Cambia pagina risultati (10 per pagina)*/}
     <div className="flex justify-center gap-2">
       <Button
-        disabled= {page-1 == 0}
+        disabled= {page-1 == 0 || isDeleting}
         Icon={ArrowLeftIcon}
         text="Pagina Precedente"
         className=" bg-gray-100 text-black rounded-none border hover:brightness-90 disabled:hover:brightness-100"
@@ -249,14 +253,14 @@ const DestinationListPage = () => {
           key={newPageNumber}
           text={newPageNumber + ""}
           onClick={() => setPage(newPageNumber)}
-          disabled = {newPageNumber == page}
+          disabled = {newPageNumber == page || isDeleting}
           className={cn("p-2 px-4 rounded-none text-black border  bg-gray-100 hover:brightness-90",{
             "bg-emerald-400 hover:cursor-default": newPageNumber == page,
           })}
         />
       )}
       <Button
-        disabled= {page+1 > totalPages}
+        disabled= {page+1 > totalPages || isDeleting}
         Icon={ArrowRightIcon}
         swapIconText = {true}
         text="Pagina Successiva"

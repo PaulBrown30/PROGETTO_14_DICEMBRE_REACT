@@ -23,16 +23,8 @@
   ],
   "destinations": [
     {
-      "city": "Matera",
-      "nights": 7,
-      "budget": 180,
-      "visited": true,
-      "countryId": "1",
-      "id": "2"
-    },
-    {
       "city": "Palermo",
-      "nights": 4,
+      "nights": 5,
       "budget": 415,
       "visited": false,
       "countryId": "1",
@@ -63,36 +55,12 @@
       "countryId": "3"
     },
     {
-      "id": "9",
-      "city": "Atene",
-      "nights": 3,
-      "budget": 420,
-      "visited": false,
-      "countryId": "4"
-    },
-    {
       "id": "11",
       "city": "Lisbona",
       "nights": 4,
       "budget": 480,
       "visited": true,
       "countryId": "5"
-    },
-    {
-      "id": "12",
-      "city": "Porto",
-      "nights": 3,
-      "budget": 360,
-      "visited": false,
-      "countryId": "5"
-    },
-    {
-      "city": "Bergamo",
-      "nights": 10,
-      "budget": 12,
-      "visited": false,
-      "countryId": "1",
-      "id": "kdWKJ5EJkAQ"
     },
     {
       "city": "Pescara",
@@ -109,14 +77,6 @@
       "visited": false,
       "countryId": "1",
       "id": "eLSsOGBswkI"
-    },
-    {
-      "city": "Napoli",
-      "nights": 121,
-      "budget": 1231,
-      "visited": true,
-      "countryId": "1",
-      "id": "_mm05sztnxQ"
     },
     {
       "city": "Salonicco",
@@ -143,12 +103,28 @@
       "id": "ZHFqfLX8B64"
     },
     {
-      "city": "Marsiglia",
+      "city": "Montesilvano",
       "nights": 2,
-      "budget": 10020,
-      "visited": true,
-      "countryId": "3",
-      "id": "mQQ0dQeDB3w"
+      "budget": 100,
+      "visited": false,
+      "countryId": "1",
+      "id": "Uq8I-KSGFRI"
+    },
+    {
+      "city": "Spoltore",
+      "nights": 2,
+      "budget": 100,
+      "visited": false,
+      "countryId": "1",
+      "id": "CYhhbJTnyxs"
+    },
+    {
+      "city": "Catania",
+      "nights": 4,
+      "budget": 400,
+      "visited": false,
+      "countryId": "1",
+      "id": "SqmjVlX3SLA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
