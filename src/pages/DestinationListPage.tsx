@@ -154,7 +154,7 @@ const DestinationListPage = () => {
       <div className="flex relative">
         <Button
           Icon={ArrowUpDown}
-          isLoading = {isLoading}
+          disabled = {isLoading}
           text={sortOrder? sortOrder: "Ordina"}
           theme={theme}
           className= {cn("w-45 font-bold",{
@@ -191,7 +191,7 @@ const DestinationListPage = () => {
       <div className="flex relative">
         <Button
           Icon={Filter}
-          isLoading = {isLoading}
+          disabled = {isLoading}
           text={searchCountry && countries.length? countries.find(country => country.id == searchCountry)!.name: "Filtra" }
           theme={theme}
           className= {cn("w-40 font-bold ",{

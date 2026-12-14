@@ -103,14 +103,6 @@
       "id": "ZHFqfLX8B64"
     },
     {
-      "city": "Montesilvano",
-      "nights": 2,
-      "budget": 100,
-      "visited": false,
-      "countryId": "1",
-      "id": "Uq8I-KSGFRI"
-    },
-    {
       "city": "Spoltore",
       "nights": 2,
       "budget": 100,
@@ -125,6 +117,14 @@
       "visited": false,
       "countryId": "1",
       "id": "SqmjVlX3SLA"
+    },
+    {
+      "city": "Agrigento",
+      "nights": 5,
+      "budget": 430,
+      "visited": false,
+      "countryId": "1",
+      "id": "X2WGpso77fE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

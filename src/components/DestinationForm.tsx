@@ -58,8 +58,7 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
     }
 
     const {theme} = useTheme()
-    const {countries,setCountries} = useDestination()
-    const [isLoading,setIsLoading] = useState<boolean>(true)
+    const {countries} = useDestination()
     const [isSumbitting, setIsSubmitting] = useState<boolean>(false)
 
     const [visibleCountryMenu,setVisibleCountryMenu] = useState<boolean>(false);
@@ -68,18 +67,6 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
     const {allDestinations,setAllDestinations} = useDestination()
 
     const navigate = useNavigate()
-
-    useEffect(() => {
-        fetch(url_backend + "countries",{method: "GET"})
-        .then(res => {return res.json()})
-        .then(data => {
-            console.log(data)
-            setCountries(data)
-        }).then(() => 
-            setIsLoading(false)
-        )
-    },[])
-
 
     function isUsedName(newDestinationCity: string):boolean{
         return !!allDestinations.find(destination => destination.city.toLowerCase() == newDestinationCity.toLowerCase())
@@ -186,12 +173,6 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
                 <Globe2/>
             </div>
 
-            {isLoading? 
-            <div className="flex mt-52 w-full justify-center">
-                <Loader2 className={cn("animate-spin size-10",{
-                    "text-white" : theme == "dark"
-                })}/>
-            </div>:
             <div className="flex flex-col gap-2 justify-center">
                 {/*Tendina per scelta Paese*/}
                 <div className="flex relative justify-center">
@@ -285,7 +266,7 @@ const DestinationForm = ({destinationData}: DestinationFormProps) => {
                     className="font-bold"
                     onClick={() => {addOrModifyDestination()}}
                 />
-            </div>}
+            </div>
 
         </form>
     </>
